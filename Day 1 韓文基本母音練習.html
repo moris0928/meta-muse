@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Day 1 韓文基本母音練習</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #edf0f7;
+        --surface: #ffffff;
+        --surface-2: #e3e9f6;
+        --ink: #182238;
+        --ink-soft: #4a5878;
+        --line: #ccd5e8;
+        --blue: #1c4fd6;
+        --blue-dark: #143a9e;
+        --blue-soft: #dbe6ff;
+        --red: #d2343c;
+        --red-soft: #fde3e4;
+        --green: #128a4c;
+        --green-soft: #dcf5e6;
+        --amber: #b96a00;
+        --amber-soft: #fdeecd;
+        --shadow: 0 10px 28px rgba(24, 34, 56, 0.10);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1220;
+          --surface: #1a2138;
+          --surface-2: #232c4a;
+          --ink: #eef1fa;
+          --ink-soft: #a9b4d0;
+          --line: #333e61;
+          --blue: #6f97ff;
+          --blue-dark: #9db9ff;
+          --blue-soft: #26355f;
+          --red: #ff7a80;
+          --red-soft: #4a2229;
+          --green: #4ed38a;
+          --green-soft: #173d2a;
+          --amber: #ffb84d;
+          --amber-soft: #453311;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 19px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .kr { font-family: "Noto Sans KR", "Noto Sans TC", sans-serif; }
+      main { max-width: 1060px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 10px 2px 6px; }
+      .day-tag {
+        display: inline-block;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1rem;
+        letter-spacing: 0.12em;
+        padding: 6px 16px;
+        border-radius: 999px;
+      }
+      @media (prefers-color-scheme: dark) { .day-tag { color: #0e1220; } }
+      h1 { font-size: 2.35rem; line-height: 1.25; margin: 16px 0 10px; font-weight: 900; }
+      .hero p.lede { font-size: 1.16rem; color: var(--ink-soft); margin: 0 0 22px; max-width: 34em; }
+      .hero p.lede strong { color: var(--ink); }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 0 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+      .steps li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 16px 14px;
+        box-shadow: var(--shadow);
+      }
+      .steps .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--blue-soft); color: var(--blue);
+        font-weight: 900; font-size: 1.05rem; margin-bottom: 8px;
+      }
+      .steps .t { font-weight: 900; font-size: 1.08rem; display: block; }
+      .steps .d { color: var(--ink-soft); font-size: 0.98rem; display: block; margin-top: 2px; }
+      .steps .time { color: var(--blue); font-weight: 700; font-size: 0.95rem; }
+
+      /* ---------- Section titles ---------- */
+      h2 { font-size: 1.6rem; font-weight: 900; margin: 44px 0 6px; line-height: 1.3; }
+      .section-sub { color: var(--ink-soft); margin: 0 0 20px; font-size: 1.05rem; }
+
+      /* ---------- Vowel cards ---------- */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px 20px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .glyph {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 5.2rem;
+        font-weight: 900;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+      .glyph-syllable {
+        text-align: right;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+      .glyph-syllable .kr { font-size: 1.7rem; font-weight: 700; color: var(--ink); display: block; }
+      .roma {
+        font-size: 1.9rem;
+        font-weight: 900;
+        color: var(--blue);
+        letter-spacing: 0.02em;
+        margin-top: 6px;
+      }
+      .roma small { font-size: 1rem; color: var(--ink-soft); font-weight: 500; letter-spacing: 0; }
+      .approx { font-size: 1.22rem; font-weight: 700; margin-top: 2px; }
+      .approx span { color: var(--ink-soft); font-weight: 500; font-size: 1rem; }
+      .tip { margin-top: 14px; font-size: 1.02rem; }
+      .tip .label {
+        display: inline-block;
+        font-size: 0.88rem; font-weight: 900;
+        color: var(--amber);
+        background: var(--amber-soft);
+        border-radius: 8px;
+        padding: 2px 9px;
+        margin-bottom: 4px;
+      }
+      .tip p { margin: 0; color: var(--ink-soft); }
+      .tip p strong { color: var(--ink); }
+      .memo .label { color: var(--blue); background: var(--blue-soft); }
+      .listen-btn {
+        margin-top: auto;
+        padding-top: 18px;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        border-radius: 14px;
+        font-weight: 900;
+      }
+      .btn-listen {
+        width: 100%;
+        min-height: 56px;
+        font-size: 1.15rem;
+        background: var(--blue);
+        color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        transition: background 0.15s ease, transform 0.1s ease;
+      }
+      .btn-listen:hover { background: var(--blue-dark); }
+      .btn-listen:active { transform: scale(0.98); }
+      .btn-listen.playing { background: var(--green); }
+      .btn-listen svg { flex: none; }
+      @media (prefers-color-scheme: dark) { .btn-listen { color: #0e1220; } .btn-listen.playing { color: #0e1220; } }
+
+      .all-listen { margin-top: 18px; text-align: center; }
+      .btn-ghost {
+        min-height: 52px;
+        padding: 10px 26px;
+        font-size: 1.08rem;
+        background: var(--surface);
+        color: var(--blue);
+        border: 2px solid var(--blue);
+      }
+      .btn-ghost:hover { background: var(--blue-soft); }
+
+      /* ---------- Quiz ---------- */
+      .quiz-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 26px 22px;
+      }
+      .quiz-start { text-align: center; padding: 14px 0 6px; }
+      .quiz-start .big { font-size: 1.3rem; font-weight: 900; margin: 0 0 6px; }
+      .quiz-start p { color: var(--ink-soft); margin: 0 auto 20px; max-width: 30em; }
+      .btn-primary {
+        min-height: 58px;
+        padding: 12px 38px;
+        font-size: 1.2rem;
+        background: var(--blue);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--blue-dark); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0e1220; } }
+      .quiz-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        margin-bottom: 6px;
+      }
+      .quiz-progress-text { font-weight: 900; font-size: 1.05rem; }
+      .quiz-score-live { color: var(--ink-soft); font-size: 1rem; font-weight: 700; }
+      .progress-track {
+        height: 12px; border-radius: 999px; background: var(--surface-2);
+        overflow: hidden; margin-bottom: 22px;
+      }
+      .progress-fill {
+        height: 100%; background: var(--blue); border-radius: 999px;
+        width: 0%; transition: width 0.35s ease;
+      }
+      .q-type {
+        display: inline-block;
+        font-size: 0.95rem; font-weight: 900;
+        background: var(--blue-soft); color: var(--blue);
+        padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .q-prompt { text-align: center; padding: 6px 0 20px; }
+      .q-glyph {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 6rem; font-weight: 900; line-height: 1.1;
+      }
+      .q-question { font-size: 1.25rem; font-weight: 900; margin: 10px 0 0; }
+      .btn-play-big {
+        width: 104px; height: 104px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: var(--shadow);
+      }
+      .btn-play-big:active { transform: scale(0.96); }
+      .btn-play-big.playing { background: var(--green); }
+      @media (prefers-color-scheme: dark) { .btn-play-big { color: #0e1220; } .btn-play-big.playing { color: #0e1220; } }
+      .q-hint { color: var(--ink-soft); font-size: 1rem; margin-top: 12px; }
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .option-btn {
+        min-height: 72px;
+        font-size: 1.55rem;
+        font-weight: 900;
+        background: var(--surface-2);
+        color: var(--ink);
+        border: 2px solid transparent;
+        border-radius: 16px;
+        padding: 10px;
+      }
+      .option-btn.kr-opt { font-family: "Noto Sans KR", sans-serif; font-size: 2.3rem; }
+      .option-btn:hover:not(:disabled) { border-color: var(--blue); }
+      .option-btn:disabled { cursor: default; opacity: 1; }
+      .option-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+      .option-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+      .feedback {
+        margin-top: 18px;
+        border-radius: 14px;
+        padding: 14px 16px;
+        font-size: 1.08rem;
+        display: none;
+      }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--green-soft); }
+      .feedback.bad { background: var(--red-soft); }
+      .feedback .fb-title { font-weight: 900; font-size: 1.15rem; }
+      .feedback .fb-listen {
+        margin-left: 10px;
+        min-height: 44px;
+        padding: 6px 16px;
+        font-size: 1rem;
+        background: var(--surface);
+        color: var(--blue);
+        border: 2px solid var(--blue);
+        vertical-align: middle;
+      }
+      .quiz-next-row { margin-top: 18px; text-align: right; display: none; }
+      .quiz-next-row.show { display: block; }
+      .btn-next {
+        min-height: 56px; padding: 10px 34px; font-size: 1.15rem;
+        background: var(--blue); color: #fff;
+      }
+      .btn-next:hover { background: var(--blue-dark); }
+      @media (prefers-color-scheme: dark) { .btn-next { color: #0e1220; } }
+
+      /* Results */
+      .result { text-align: center; padding: 8px 0 4px; }
+      .result .score-big { font-size: 3.4rem; font-weight: 900; line-height: 1.15; }
+      .result .score-big small { font-size: 1.4rem; color: var(--ink-soft); font-weight: 700; }
+      .result .verdict { font-size: 1.25rem; font-weight: 900; margin: 4px 0 8px; }
+      .result .verdict-sub { color: var(--ink-soft); margin: 0 auto 6px; max-width: 32em; }
+      .wrong-list { text-align: left; margin: 20px auto 4px; max-width: 560px; }
+      .wrong-list h3 { font-size: 1.15rem; margin: 0 0 10px; }
+      .wrong-item {
+        display: flex; align-items: center; gap: 14px;
+        background: var(--surface-2);
+        border-radius: 14px;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+      }
+      .wrong-item .kr { font-size: 2.4rem; font-weight: 900; line-height: 1.1; min-width: 52px; text-align: center; }
+      .wrong-item .info { flex: 1; font-size: 1.02rem; line-height: 1.45; }
+      .wrong-item .info strong { font-size: 1.12rem; }
+      .wrong-item .mini-listen {
+        min-height: 48px; min-width: 48px;
+        padding: 8px 14px;
+        font-size: 1rem;
+        background: var(--blue); color: #fff;
+        border-radius: 12px;
+        flex: none;
+      }
+      @media (prefers-color-scheme: dark) { .wrong-item .mini-listen { color: #0e1220; } }
+      .result-actions { margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .result-actions a.btn-ghost {
+        display: inline-flex; align-items: center; text-decoration: none;
+      }
+      .hidden { display: none !important; }
+
+      /* ---------- Finish / homework ---------- */
+      .finish-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px 22px;
+      }
+      .panel h3 { margin: 0 0 10px; font-size: 1.3rem; font-weight: 900; }
+      .panel p { color: var(--ink-soft); margin: 0 0 16px; }
+      .video-link {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 56px;
+        padding: 10px 22px;
+        background: var(--red);
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.1rem;
+        border-radius: 14px;
+        text-decoration: none;
+      }
+      .video-link:hover { filter: brightness(1.08); }
+      .homework { list-style: none; margin: 0; padding: 0; }
+      .homework li {
+        display: flex; gap: 12px; align-items: flex-start;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+        font-size: 1.08rem;
+      }
+      .homework li:last-child { border-bottom: none; }
+      .homework .check {
+        flex: none;
+        width: 30px; height: 30px;
+        border-radius: 9px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 900; margin-top: 3px;
+      }
+      .homework strong { color: var(--blue); }
+      .cheer {
+        margin-top: 34px;
+        text-align: center;
+        background: var(--blue);
+        color: #fff;
+        border-radius: var(--radius);
+        padding: 30px 22px;
+      }
+      @media (prefers-color-scheme: dark) { .cheer { color: #0e1220; } }
+      .cheer .cheer-big { font-size: 1.55rem; font-weight: 900; margin: 0 0 6px; line-height: 1.45; }
+      .cheer p { margin: 0; font-size: 1.08rem; opacity: 0.92; }
+      .cheer .kr-cheer { font-family: "Noto Sans KR", sans-serif; font-weight: 700; }
+
+      footer { text-align: center; color: var(--ink-soft); font-size: 0.95rem; margin-top: 30px; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 860px) {
+        .cards { grid-template-columns: repeat(2, 1fr); }
+        .finish-grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 18px; }
+        main { padding: 20px 14px 48px; }
+        h1 { font-size: 1.95rem; }
+        .steps { grid-template-columns: 1fr; }
+        .steps li { display: flex; gap: 14px; align-items: flex-start; }
+        .steps .num { margin-bottom: 0; flex: none; }
+        .cards { grid-template-columns: 1fr; }
+        .glyph { font-size: 5.6rem; }
+        .options { grid-template-columns: 1fr 1fr; }
+        .option-btn { min-height: 68px; }
+        .quiz-box { padding: 22px 16px; }
+        .q-glyph { font-size: 5.2rem; }
+        .result-actions .btn-primary, .result-actions .btn-ghost { width: 100%; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ===== Hero ===== -->
+      <header class="hero">
+        <span class="day-tag">DAY 1</span>
+        <h1>韓文基本母音練習</h1>
+        <p class="lede">今天只學 <strong>6 個基本母音</strong>：看懂它、聽出它、唸出它。大約 <strong>20 分鐘</strong>就能完成 Day 1，不用背任何文法，放輕鬆跟著做就好。</p>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <span><span class="t">認識 6 個母音</span><span class="d">看卡片、聽發音、跟著唸</span><span class="time">約 8 分鐘</span></span>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <span><span class="t">小測驗 10 題</span><span class="d">認拼音、聽音辨字，馬上知道哪裡不熟</span><span class="time">約 7 分鐘</span></span>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <span><span class="t">動手寫、大聲唸</span><span class="d">每個母音寫 5 遍，邊寫邊唸出聲音</span><span class="time">約 5 分鐘</span></span>
+          </li>
+        </ol>
+      </header>
+
+      <!-- ===== Vowel cards ===== -->
+      <h2 id="cards-title">六個基本母音</h2>
+      <p class="section-sub">先點「聽發音」，聽完跟著大聲唸兩遍，再看嘴型提示調整。卡片右上角是這個母音加上 ㅇ 的唸法（아、어…），那就是它最自然的發音。</p>
+
+      <div class="cards" id="cards">
+        <!-- ㅏ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅏ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">아</span></div>
+          </div>
+          <div class="roma">a <small>羅馬拼音</small></div>
+          <div class="approx">像中文的「啊」<span>・嘴巴張大</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴巴<strong>自然張大</strong>，舌頭放低、放鬆，就像看牙醫時說「啊——」。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>豎線右邊伸出一根短棒，像小手在招呼：「<strong>啊</strong>哈，你來了！」</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅏ" aria-label="聽 ㅏ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+
+        <!-- ㅓ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅓ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">어</span></div>
+          </div>
+          <div class="roma">eo <small>羅馬拼音</small></div>
+          <div class="approx">像中文的「呃」<span>・嘴巴半開</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴巴<strong>半開就好</strong>，比 ㅏ 小一點，舌頭微微往後縮，短短地發「呃」。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>短棒跑到左邊，像被嚇得往後退一步：「<strong>呃</strong>……等一下。」跟 ㅏ 剛好相反。</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅓ" aria-label="聽 ㅓ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+
+        <!-- ㅗ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅗ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">오</span></div>
+          </div>
+          <div class="roma">o <small>羅馬拼音</small></div>
+          <div class="approx">像中文的「喔」<span>・嘴唇收圓</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴唇<strong>收成圓形</strong>、微微向前嘟，像要吹熄一根蠟燭。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>短棒站在橫線<strong>上面</strong>，像太陽剛升起來——看到日出忍不住「<strong>喔</strong>——」。</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅗ" aria-label="聽 ㅗ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+
+        <!-- ㅜ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅜ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">우</span></div>
+          </div>
+          <div class="roma">u <small>羅馬拼音</small></div>
+          <div class="approx">像中文的「嗚」<span>・嘴唇嘟小</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴唇嘟得<strong>更小、更緊</strong>，明顯往前突出，像在學火車「嗚——」。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>短棒垂在橫線<strong>下面</strong>，像掛著一顆水滴——跟 ㅗ 上下相反，一個喔、一個嗚。</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅜ" aria-label="聽 ㅜ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+
+        <!-- ㅡ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅡ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">으</span></div>
+          </div>
+          <div class="roma">eu <small>羅馬拼音</small></div>
+          <div class="approx">嘴唇平平的「呃」<span>・不嘟不張</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴唇<strong>左右拉平</strong>，不要嘟、不要張大，輕輕從喉嚨發出短短的「呃」。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>它就是一條<strong>平平的橫線</strong>，跟你的嘴唇一樣——把嘴唇拉平，音就對了。</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅡ" aria-label="聽 ㅡ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+
+        <!-- ㅣ -->
+        <article class="card">
+          <div class="card-top">
+            <div class="glyph kr">ㅣ</div>
+            <div class="glyph-syllable">這樣唸<span class="kr">이</span></div>
+          </div>
+          <div class="roma">i <small>羅馬拼音</small></div>
+          <div class="approx">像中文的「衣」<span>・嘴角拉開</span></div>
+          <div class="tip">
+            <span class="label">嘴型提示</span>
+            <p>嘴角<strong>向兩邊拉開</strong>，像微微笑著說「衣」，聲音短而清楚。</p>
+          </div>
+          <div class="tip memo">
+            <span class="label">記憶法</span>
+            <p>一根直直的豎線，像把聲音<strong>拉長拉直</strong>——唸「衣」的時候嘴角也跟著拉開。</p>
+          </div>
+          <div class="listen-btn">
+            <button class="btn-listen" type="button" data-speak="ㅣ" aria-label="聽 ㅣ 的發音">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              聽發音
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="all-listen">
+        <button class="btn-ghost" type="button" id="play-all">▶ 全部連續唸一次（ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ）</button>
+      </div>
+
+      <!-- ===== Quiz ===== -->
+      <h2 id="quiz-title">小測驗：你記得多少？</h2>
+      <p class="section-sub">共 10 題，兩種題型輪流出現：看母音選拼音、聽發音選母音。答錯沒關係，結束後會告訴你哪些母音要再練。</p>
+
+      <div class="quiz-box" id="quiz-box">
+        <!-- Start screen -->
+        <div class="quiz-start" id="quiz-start">
+          <p class="big">準備好了嗎？</p>
+          <p>建議先把上面 6 張卡片都聽過一遍再開始。測驗中聽力題可以重複播放，慢慢來。</p>
+          <button class="btn-primary" type="button" id="quiz-start-btn">開始測驗</button>
+        </div>
+
+        <!-- Question screen -->
+        <div id="quiz-main" class="hidden">
+          <div class="quiz-head">
+            <span class="quiz-progress-text" id="q-progress">第 1 / 10 題</span>
+            <span class="quiz-score-live" id="q-score">答對 0 題</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="q-progress-fill"></div></div>
+
+          <span class="q-type" id="q-type">看字選拼音</span>
+          <div class="q-prompt" id="q-prompt"></div>
+          <div class="options" id="q-options"></div>
+          <div class="feedback" id="q-feedback" role="status"></div>
+          <div class="quiz-next-row" id="q-next-row">
+            <button class="btn-next" type="button" id="q-next-btn">下一題 →</button>
+          </div>
+        </div>
+
+        <!-- Result screen -->
+        <div id="quiz-result" class="hidden">
+          <div class="result">
+            <div class="score-big"><span id="r-score">0</span> <small>/ 10 分</small></div>
+            <p class="verdict" id="r-verdict"></p>
+            <p class="verdict-sub" id="r-verdict-sub"></p>
+            <div class="wrong-list" id="r-wrong-wrap">
+              <h3>這些母音再練一下：</h3>
+              <div id="r-wrong-list"></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn-primary" type="button" id="quiz-retry-btn">再測一次</button>
+              <a class="btn-ghost" href="#cards-title">回到卡片複習</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Finish ===== -->
+      <h2>最後一步：看影片＋動手寫</h2>
+      <p class="section-sub">測驗做完，趁記憶還熱的時候把今天的內容收尾。</p>
+      <div class="finish-grid">
+        <section class="panel">
+          <h3>看 Day 1 教學影片</h3>
+          <p>跟著影片再複習一次今天的 6 個基本母音，聽聽老師的發音和嘴型，跟自己剛才唸的比一比。</p>
+          <a class="video-link" href="https://www.youtube.com/watch?v=85qJXvyFrIc" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#fff" opacity="0.25"/><path d="M10.2 9.3v5.4c0 .6.66.97 1.17.65l4.6-2.7a.78.78 0 0 0 0-1.3l-4.6-2.7c-.51-.32-1.17.05-1.17.65z" fill="#fff"/></svg>
+            在 YouTube 觀看
+          </a>
+        </section>
+        <section class="panel">
+          <h3>今天的小功課</h3>
+          <ul class="homework">
+            <li><span class="check">1</span><span>拿一張紙或筆記本，把 <strong>ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ</strong> 每個母音<strong>寫 5 遍</strong>。</span></li>
+            <li><span class="check">2</span><span>邊寫邊<strong>大聲唸出來</strong>——寫一遍，唸一遍，嘴巴動起來記得最牢。</span></li>
+            <li><span class="check">3</span><span>寫完再回來做一次測驗，目標是 <strong>10 分</strong>。</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="cheer">
+        <p class="cheer-big">第一天就認得 6 個母音，你已經踏出第一步了！</p>
+        <p>語言是一天一點累積起來的，明天見。<span class="kr-cheer">화이팅!</span>（加油！）</p>
+      </div>
+
+      <footer>Day 1 ・ 基本母音 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ・ 明天：基本子音見</footer>
+    </main>
+
+    <script>
+      // ---------- Data ----------
+      var VOWELS = [
+        { glyph: "ㅏ", syllable: "아", roma: "a",  approx: "啊",           tip: "嘴巴自然張大，像說「啊」" },
+        { glyph: "ㅓ", syllable: "어", roma: "eo", approx: "呃",           tip: "嘴巴半開，短短地發「呃」" },
+        { glyph: "ㅗ", syllable: "오", roma: "o",  approx: "喔",           tip: "嘴唇收圓向前嘟，像說「喔」" },
+        { glyph: "ㅜ", syllable: "우", roma: "u",  approx: "嗚",           tip: "嘴唇嘟小往前突，像說「嗚」" },
+        { glyph: "ㅡ", syllable: "으", roma: "eu", approx: "嘴唇平平的呃", tip: "嘴唇左右拉平，輕輕發「呃」" },
+        { glyph: "ㅣ", syllable: "이", roma: "i",  approx: "衣",           tip: "嘴角向兩邊拉開，像說「衣」" }
+      ];
+      function byGlyph(g) {
+        for (var i = 0; i < VOWELS.length; i++) if (VOWELS[i].glyph === g) return VOWELS[i];
+        return null;
+      }
+
+      // ---------- Speech (ko-KR) ----------
+      function pickKoreanVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("ko") === 0) return voices[i];
+        }
+        return null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
+        }
+      }
+      function speakVowel(vowel, btn) {
+        if (!("speechSynthesis" in window) || !vowel) return;
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(vowel.syllable);
+          u.lang = "ko-KR";
+          var kv = pickKoreanVoice();
+          if (kv) u.voice = kv;
+          u.rate = 0.72;
+          u.pitch = 1;
+          if (btn) {
+            btn.classList.add("playing");
+            u.onend = function () { btn.classList.remove("playing"); };
+            u.onerror = function () { btn.classList.remove("playing"); };
+            setTimeout(function () { btn.classList.remove("playing"); }, 2500);
+          }
+          window.speechSynthesis.speak(u);
+        } catch (e) { /* speech unavailable; page still works */ }
+      }
+
+      // Card listen buttons
+      var listenBtns = document.querySelectorAll("[data-speak]");
+      for (var b = 0; b < listenBtns.length; b++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            speakVowel(byGlyph(btn.getAttribute("data-speak")), btn);
+          });
+        })(listenBtns[b]);
+      }
+
+      // Play all six in sequence
+      document.getElementById("play-all").addEventListener("click", function () {
+        if (!("speechSynthesis" in window)) return;
+        var btn = this;
+        try {
+          window.speechSynthesis.cancel();
+          btn.classList.add("playing");
+          VOWELS.forEach(function (v, idx) {
+            var u = new SpeechSynthesisUtterance(v.syllable);
+            u.lang = "ko-KR";
+            var kv = pickKoreanVoice();
+            if (kv) u.voice = kv;
+            u.rate = 0.72;
+            if (idx === VOWELS.length - 1) {
+              u.onend = function () { btn.classList.remove("playing"); };
+            }
+            window.speechSynthesis.speak(u);
+          });
+          setTimeout(function () { btn.classList.remove("playing"); }, 9000);
+        } catch (e) { btn.classList.remove("playing"); }
+      });
+
+      // ---------- Quiz ----------
+      var TOTAL = 10;
+      var quiz = null;
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function buildQuestions() {
+        var questions = [];
+        var deck = shuffle(VOWELS);
+        var di = 0;
+        // Alternate-ish types randomly, ensuring a mix of both
+        var types = shuffle(["roma", "roma", "roma", "roma", "roma", "listen", "listen", "listen", "listen", "listen"]);
+        for (var n = 0; n < TOTAL; n++) {
+          if (di >= deck.length) { deck = shuffle(VOWELS); di = 0; }
+          var vowel = deck[di++];
+          var others = shuffle(VOWELS.filter(function (v) { return v.glyph !== vowel.glyph; })).slice(0, 3);
+          var options = shuffle([vowel].concat(others));
+          questions.push({ vowel: vowel, type: types[n], options: options });
+        }
+        return questions;
+      }
+
+      var el = {
+        start: document.getElementById("quiz-start"),
+        main: document.getElementById("quiz-main"),
+        result: document.getElementById("quiz-result"),
+        progress: document.getElementById("q-progress"),
+        scoreLive: document.getElementById("q-score"),
+        fill: document.getElementById("q-progress-fill"),
+        type: document.getElementById("q-type"),
+        prompt: document.getElementById("q-prompt"),
+        options: document.getElementById("q-options"),
+        feedback: document.getElementById("q-feedback"),
+        nextRow: document.getElementById("q-next-row"),
+        nextBtn: document.getElementById("q-next-btn")
+      };
+
+      function startQuiz() {
+        quiz = { questions: buildQuestions(), idx: 0, score: 0, wrong: [], answered: false };
+        el.start.classList.add("hidden");
+        el.result.classList.add("hidden");
+        el.main.classList.remove("hidden");
+        renderQuestion();
+        document.getElementById("quiz-box").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderQuestion() {
+        var q = quiz.questions[quiz.idx];
+        quiz.answered = false;
+        el.progress.textContent = "第 " + (quiz.idx + 1) + " / " + TOTAL + " 題";
+        el.scoreLive.textContent = "答對 " + quiz.score + " 題";
+        el.fill.style.width = (quiz.idx / TOTAL * 100) + "%";
+        el.feedback.className = "feedback";
+        el.feedback.innerHTML = "";
+        el.nextRow.classList.remove("show");
+        el.nextBtn.textContent = (quiz.idx === TOTAL - 1) ? "看結果 →" : "下一題 →";
+
+        if (q.type === "roma") {
+          el.type.textContent = "看字選拼音";
+          el.prompt.innerHTML =
+            '<div class="q-glyph kr">' + q.vowel.glyph + "</div>" +
+            '<p class="q-question">這個母音的羅馬拼音是哪一個？</p>';
+        } else {
+          el.type.textContent = "聽音選母音";
+          el.prompt.innerHTML =
+            '<button class="btn-play-big" type="button" id="q-play" aria-label="播放發音">' +
+            '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+            "</button>" +
+            '<p class="q-question">你聽到的是哪一個母音？</p>' +
+            '<p class="q-hint">點圓圈可以重複播放，聽清楚再選。</p>';
+          var playBtn = document.getElementById("q-play");
+          playBtn.addEventListener("click", function () { speakVowel(q.vowel, playBtn); });
+          // Auto-play once when the listening question appears
+          setTimeout(function () { speakVowel(q.vowel, playBtn); }, 350);
+        }
+
+        el.options.innerHTML = "";
+        q.options.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn" + (q.type === "listen" ? " kr-opt kr" : "");
+          btn.textContent = (q.type === "listen") ? opt.glyph : opt.roma;
+          btn.addEventListener("click", function () { answer(btn, opt, q); });
+          el.options.appendChild(btn);
+        });
+      }
+
+      function answer(btn, chosen, q) {
+        if (quiz.answered) return;
+        quiz.answered = true;
+        var correct = chosen.glyph === q.vowel.glyph;
+        var buttons = el.options.querySelectorAll(".option-btn");
+        buttons.forEach(function (b) {
+          b.disabled = true;
+          var label = (q.type === "listen") ? b.textContent : b.textContent;
+          var matchGlyph = null;
+          if (q.type === "listen") {
+            matchGlyph = label;
+          } else {
+            for (var i = 0; i < VOWELS.length; i++) if (VOWELS[i].roma === label) matchGlyph = VOWELS[i].glyph;
+          }
+          if (matchGlyph === q.vowel.glyph) b.classList.add("correct");
+        });
+        if (!correct) btn.classList.add("wrong");
+
+        if (correct) {
+          quiz.score++;
+        } else {
+          quiz.wrong.push(q.vowel);
+        }
+        el.scoreLive.textContent = "答對 " + quiz.score + " 題";
+        el.fill.style.width = ((quiz.idx + 1) / TOTAL * 100) + "%";
+
+        el.feedback.className = "feedback show " + (correct ? "good" : "bad");
+        el.feedback.innerHTML =
+          '<span class="fb-title">' + (correct ? "答對了！🎉" : "差一點點！") + "</span> " +
+          '<span class="kr" style="font-weight:900;font-size:1.2rem;">' + q.vowel.glyph + "</span> 唸作 <strong>" +
+          q.vowel.roma + "</strong>，像中文的「" + q.vowel.approx + "」——" + q.vowel.tip + "。" +
+          '<button class="fb-listen" type="button" id="fb-listen">🔊 再聽一次</button>';
+        document.getElementById("fb-listen").addEventListener("click", function () {
+          speakVowel(q.vowel, this);
+        });
+        el.nextRow.classList.add("show");
+        el.nextBtn.focus();
+      }
+
+      function showResult() {
+        el.main.classList.add("hidden");
+        el.result.classList.remove("hidden");
+        document.getElementById("r-score").textContent = quiz.score;
+        var verdict = document.getElementById("r-verdict");
+        var sub = document.getElementById("r-verdict-sub");
+        if (quiz.score === 10) {
+          verdict.textContent = "滿分！6 個母音全都記住了 🏆";
+          sub.textContent = "第一天就有這個成績，太厲害了。接著去看影片、把每個母音寫 5 遍，今天就圓滿了。";
+        } else if (quiz.score >= 7) {
+          verdict.textContent = "很棒，基礎已經打好了！";
+          sub.textContent = "剩下幾個不熟的母音在下面，點「再聽一次」複習，然後再測一次挑戰滿分。";
+        } else if (quiz.score >= 4) {
+          verdict.textContent = "不錯的開始，已經記住一半以上了。";
+          sub.textContent = "先回到上面的卡片，把下面這幾個母音再聽、再唸幾遍，然後重新測驗一次。";
+        } else {
+          verdict.textContent = "沒關係，這才是第一天，慢慢來。";
+          sub.textContent = "回到卡片區，一個一個聽發音、跟著唸出聲，再回來測一次——第二次一定會更好。";
+        }
+
+        var wrap = document.getElementById("r-wrong-wrap");
+        var list = document.getElementById("r-wrong-list");
+        list.innerHTML = "";
+        // Unique wrong vowels, preserving first-miss order
+        var seen = {};
+        var wrongUnique = [];
+        quiz.wrong.forEach(function (v) {
+          if (!seen[v.glyph]) { seen[v.glyph] = true; wrongUnique.push(v); }
+        });
+        if (wrongUnique.length === 0) {
+          wrap.classList.add("hidden");
+        } else {
+          wrap.classList.remove("hidden");
+          wrongUnique.forEach(function (v) {
+            var row = document.createElement("div");
+            row.className = "wrong-item";
+            row.innerHTML =
+              '<span class="kr">' + v.glyph + "</span>" +
+              '<span class="info"><strong>' + v.roma + "</strong> ・ 像「" + v.approx + "」<br>" + v.tip + "</span>";
+            var mb = document.createElement("button");
+            mb.type = "button";
+            mb.className = "mini-listen";
+            mb.textContent = "🔊 聽";
+            mb.setAttribute("aria-label", "聽 " + v.glyph + " 的發音");
+            mb.addEventListener("click", function () { speakVowel(v, mb); });
+            row.appendChild(mb);
+            list.appendChild(row);
+          });
+        }
+        document.getElementById("quiz-box").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.getElementById("quiz-start-btn").addEventListener("click", startQuiz);
+      document.getElementById("quiz-retry-btn").addEventListener("click", startQuiz);
+      el.nextBtn.addEventListener("click", function () {
+        if (quiz.idx >= TOTAL - 1) { showResult(); return; }
+        quiz.idx++;
+        renderQuestion();
+      });
+    </script>
+  </body>
+</html>
