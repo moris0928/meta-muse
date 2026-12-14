@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Day 4 韓文尾音 받침 練習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3fb; --surface:#ffffff; --surface2:#eeebf9; --ink:#1d1836; --muted:#625c7d;
+  --line:#ddd8ef; --violet:#6d28d9; --violet-dark:#5b21b6; --violet-soft:#ede9fe;
+  --coral:#e0522d; --coral-soft:#ffe9e2; --amber:#b45309; --amber-soft:#fef3c7;
+  --good:#15803d; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+  --radius:18px; --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#120f22; --surface:#1d1933; --surface2:#282141; --ink:#efeaff; --muted:#b3aad4;
+    --line:#372f57; --violet:#a78bfa; --violet-dark:#c4b5fd; --violet-soft:#2e2460;
+    --coral:#fb9a7d; --coral-soft:#3d231c; --amber:#fbbf24; --amber-soft:#3a2f14;
+    --good:#4ade80; --good-soft:#14301f; --bad:#f87171; --bad-soft:#3d1a1a; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.kr{font-family:"Noto Sans KR","Noto Sans TC",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;cursor:pointer;min-height:44px;color:var(--ink)}
+.progress{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.pill{font-size:.82rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.pill.on{background:var(--violet);border-color:var(--violet);color:#fff}
+@media(prefers-color-scheme:dark){.pill.on{color:#1d1033}}
+h1{font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.25;margin:0 0 10px;font-weight:900;letter-spacing:-.01em}
+h1 .accent{color:var(--violet)}
+.lede{color:var(--muted);margin:0 0 18px;max-width:44em}
+.lede b{color:var(--ink)}
+.goal-note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:18px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.goal-note .txt{flex:1;min-width:240px}
+.goal-note strong{color:var(--violet-dark)}
+.goal-note p{margin:0;font-size:.94rem}
+.anatomy{display:flex;align-items:center;gap:14px}
+.anatomy .syll{font-size:4.2rem;font-weight:900;line-height:1;background:var(--surface2);border-radius:16px;padding:10px 18px}
+.anatomy .parts{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.anatomy .parts span b{font-size:1.15rem}
+.anatomy .parts .final-part{color:var(--coral);font-weight:900}
+section{margin-bottom:38px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-size:1.35rem;margin:0;font-weight:900}
+.sec-sub{color:var(--muted);margin:4px 0 16px;font-size:.95rem;max-width:46em}
+.play-all{display:inline-flex;align-items:center;gap:8px;background:var(--violet);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700}
+@media(prefers-color-scheme:dark){.play-all{color:#1d1033}}
+.play-all:active{transform:scale(.98)}
+.rule-banner{background:var(--amber-soft);border-radius:var(--radius);padding:13px 16px;font-size:.93rem;margin-bottom:16px}
+.rule-banner b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.card-top{display:flex;align-items:baseline;gap:12px}
+.card .big{font-size:3rem;font-weight:900;line-height:1.05;color:var(--violet-dark)}
+.card .roman{font-weight:900;font-size:1.1rem}
+.card .roman small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.letters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.letters .lab{font-size:.82rem;color:var(--muted);font-weight:700;margin-right:2px}
+.letter-chip{background:var(--violet-soft);color:var(--violet-dark);font-weight:900;font-size:1.1rem;border-radius:10px;padding:3px 11px;line-height:1.5}
+.approx{font-size:.93rem;margin:0}
+.approx b{color:var(--coral)}
+.examples{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:6px}
+.ex{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:14px;padding:8px 10px 8px 14px}
+.ex .word{font-size:1.7rem;font-weight:900;line-height:1.2}
+.ex .meta{flex:1;min-width:0;font-size:.85rem;color:var(--muted);line-height:1.45}
+.ex .meta b{color:var(--ink)}
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--violet);color:#fff;border:none;border-radius:999px;padding:9px 15px;font-weight:700;font-size:.88rem;white-space:nowrap}
+@media(prefers-color-scheme:dark){.speak-btn{color:#1d1033}}
+.speak-btn:active{transform:scale(.97)}
+.speak-btn.playing{background:var(--coral)}
+/* builder */
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}
+.builder-grid{display:grid;grid-template-columns:1fr 280px;gap:20px}
+@media(max-width:720px){.builder-grid{grid-template-columns:1fr}}
+.pick-label{font-weight:900;font-size:.92rem;margin:16px 0 8px}
+.pick-label:first-child{margin-top:0}
+.pick-label span{color:var(--muted);font-weight:500;font-size:.82rem;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-width:46px;min-height:46px;padding:5px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:1.15rem;font-weight:700}
+.chip small{display:block;font-size:.62rem;font-weight:700;color:var(--muted);line-height:1.1}
+.chip.sel{border-color:var(--violet);background:var(--violet-soft);color:var(--violet-dark)}
+.chip.sel small{color:var(--violet-dark)}
+.chip.none{font-size:.92rem;color:var(--muted)}
+.chip.none.sel{color:var(--violet-dark)}
+.result-box{background:var(--surface2);border-radius:18px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:center}
+.result-box .syll{font-size:5.2rem;font-weight:900;line-height:1.1}
+.result-box .formula{color:var(--muted);font-size:.95rem}
+.result-box .rom{font-weight:900;color:var(--violet-dark);font-size:1.2rem}
+.rep-badge{background:var(--coral-soft);color:var(--coral);font-weight:900;border-radius:999px;padding:5px 14px;font-size:.9rem;min-height:34px;display:inline-flex;align-items:center}
+.result-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.ghost-btn{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700}
+.presets{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.presets p{margin:0 0 8px;font-size:.88rem;color:var(--muted);font-weight:700}
+.ex-row{display:flex;flex-wrap:wrap;gap:7px}
+.ex-btn{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:1.15rem;font-weight:700}
+.ex-btn:active{background:var(--violet-soft)}
+/* quiz */
+.quiz-box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px}
+.quiz-start{text-align:center;padding:14px 0}
+.big-btn{background:var(--violet);color:#fff;border:none;border-radius:999px;padding:13px 30px;font-weight:900;font-size:1.05rem}
+@media(prefers-color-scheme:dark){.big-btn{color:#1d1033}}
+.big-btn:active{transform:scale(.98)}
+.q-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;font-weight:700;margin-bottom:8px}
+.q-bar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.q-bar i{display:block;height:100%;background:var(--violet);border-radius:999px;transition:width .3s}
+.q-prompt{font-size:1.02rem;font-weight:700;margin:0 0 6px;text-align:center}
+.q-word{font-size:4rem;font-weight:900;text-align:center;line-height:1.2;margin:6px 0 14px}
+.q-listen{text-align:center;margin:10px 0 18px}
+.q-listen .speak-btn{font-size:1rem;padding:13px 26px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:520px;margin:0 auto}
+.opt{min-height:58px;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;font-size:1.5rem;font-weight:900;padding:10px}
+.opt small{display:block;font-size:.75rem;color:var(--muted);font-weight:700}
+.opt:disabled{cursor:default;opacity:1}
+.opt.correct{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.opt.correct small{color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt.wrong small{color:var(--bad)}
+.q-feedback{text-align:center;margin-top:16px;font-weight:700;min-height:1.6em}
+.q-feedback .ok{color:var(--good)} .q-feedback .no{color:var(--bad)}
+.q-next{text-align:center;margin-top:10px}
+.score{text-align:center;padding:8px 0 4px}
+.score .num{font-size:3.2rem;font-weight:900;line-height:1.1;color:var(--violet-dark)}
+.score p{color:var(--muted);margin:6px 0 16px}
+.review{max-width:620px;margin:0 auto 18px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.review-item{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:10px 14px;font-size:.93rem}
+.review-item .mark{font-weight:900;flex:none}
+.review-item .mark.ok{color:var(--good)} .review-item .mark.no{color:var(--bad)}
+.review-item .kr{font-weight:900;font-size:1.1rem}
+.review-item .ans{color:var(--muted)}
+/* homework */
+.hw{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px}
+.hw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hw-list li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface2);border-radius:14px;padding:10px 14px}
+.hw-list .rep{font-size:1.6rem;font-weight:900;color:var(--violet-dark);min-width:1.4em;text-align:center}
+.hw-list .suggest{font-size:.92rem;color:var(--muted)}
+.hw-list .suggest b{color:var(--ink);font-size:1.15rem}
+.slots{display:flex;gap:6px;margin-left:auto}
+.slot{width:40px;height:40px;border:1.5px dashed var(--line);border-radius:9px;background:var(--surface)}
+@media(max-width:480px){.slots{margin-left:0}.slot{width:36px;height:36px}}
+.foot{color:var(--muted);font-size:.9rem;text-align:center;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="progress" aria-label="學習進度">
+    <span class="pill">Day 1 基本母音</span>
+    <span class="pill">Day 2 基本子音</span>
+    <span class="pill">Day 3 複合母音・雙子音</span>
+    <span class="pill on">Day 4 尾音 받침</span>
+  </div>
+
+  <h1>Day 4：尾音 <span class="accent kr">받침</span></h1>
+  <p class="lede">韓文字是一個一個音節方塊拼出來的。當子音被放在音節的<b>最下方</b>，它就叫做尾音 <b class="kr">받침</b>（bat-chim）。尾音的寫法有很多種，但唸出來的時候，<b>實際上只會變成 7 種代表音</b>。今天只要把這 7 種記熟，看到任何尾音都能先歸類、再唸出來。</p>
+
+  <div class="goal-note">
+    <div class="anatomy" aria-label="音節 한 的拆解">
+      <div class="syll kr">한</div>
+      <div class="parts">
+        <span><b class="kr">ㅎ</b>　開頭子音</span>
+        <span><b class="kr">ㅏ</b>　母音</span>
+        <span class="final-part"><b class="kr">ㄴ</b>　尾音 받침 ← 在最下方</span>
+      </div>
+    </div>
+    <div class="txt">
+      <p><strong>今天的目標：</strong>認得 7 種代表音 <span class="kr">ㄱ・ㄴ・ㄷ・ㄹ・ㅁ・ㅂ・ㅇ</span>，知道哪些尾音字母會歸到哪一組，並且能唸出帶尾音的常見單字。</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="sec1">
+    <div class="sec-head">
+      <h2 id="sec1">一、7 種代表音</h2>
+      <button class="play-all" id="playAll" type="button">▶ 依序聽 14 個例字</button>
+    </div>
+    <p class="sec-sub">每一組裡的尾音字母，放在音節下方時都唸成同一個代表音。先看字母歸到哪一組，再點例字的「聽發音」跟著唸。</p>
+    <div class="rule-banner"><b>最重要的原則：</b>尾音不要把氣送出來，也不要在後面多加一個母音。例如 <span class="kr"><b>국</b></span> 是「guk」一個音節收尾，不是「구크（gu-keu）」。嘴巴做到那個位置就停住，聲音短短地收掉。</div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="sec2">
+    <div class="sec-head"><h2 id="sec2">二、拼讀練習</h2></div>
+    <p class="sec-sub">選一個開頭子音、一個母音，再選一個尾音，右邊（手機上在下方）會即時組出音節。注意看：選了不同的尾音字母，發音可能歸到同一個代表音。</p>
+    <div class="builder">
+      <div class="builder-grid">
+        <div>
+          <p class="pick-label">1. 開頭子音 <span>音節左邊／上面</span></p>
+          <div class="chips" id="initialChips"></div>
+          <p class="pick-label">2. 母音 <span>音節右邊／中間</span></p>
+          <div class="chips" id="vowelChips"></div>
+          <p class="pick-label">3. 尾音 받침 <span>音節最下方，小字是它實際發的代表音</span></p>
+          <div class="chips" id="finalChips"></div>
+        </div>
+        <div class="result-box">
+          <div class="syll kr" id="resultSyll">한</div>
+          <div class="formula kr" id="resultFormula">ㅎ + ㅏ + ㄴ</div>
+          <div class="rom" id="resultRom">han</div>
+          <div class="rep-badge" id="resultBadge">尾音 ㄴ → 發 ㄴ [n]</div>
+          <div class="result-btns">
+            <button class="speak-btn" id="speakResult" type="button">🔊 聽發音</button>
+            <button class="ghost-btn" id="randomBtn" type="button">🎲 隨機組一個</button>
+          </div>
+        </div>
+      </div>
+      <div class="presets">
+        <p>試試這些常見字，點了會自動拆好給你看：</p>
+        <div class="ex-row" id="presetRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec3">
+    <div class="sec-head"><h2 id="sec3">三、小測驗（10 題）</h2></div>
+    <p class="sec-sub">一半看例字、選它尾音的代表音；一半聽發音、選出正確的字。答完會顯示分數和每一題的正確答案。</p>
+    <div class="quiz-box" id="quizBox"></div>
+  </section>
+
+  <section aria-labelledby="sec4">
+    <div class="sec-head"><h2 id="sec4">四、小功課</h2></div>
+    <p class="sec-sub">7 種代表音，每種找一個例字（可以用下面建議的，也可以自己找喜歡的字），在紙上或格子裡各寫 5 遍，邊寫邊唸出代表音。</p>
+    <div class="hw"><ul class="hw-list" id="hwList"></ul></div>
+  </section>
+
+  <p class="foot">小訣竅：唸新單字時先停一下，把尾音歸類到 7 種代表音之一，再整字唸出來，慢慢就會變成反射動作了。화이팅！</p>
+</div>
+
+<script>
+"use strict";
+/* ---------- 資料：7 種代表音 ---------- */
+var GROUPS = [
+  { rep:"ㄱ", roman:"-k", ipa:"[k̚]",
+    letters:["ㄱ","ㅋ","ㄲ"],
+    approx:"像英文 <b>book</b> 結尾的 k：舌根頂住喉嚨後方，聲音短短收住，<b>不要送氣</b>、不要多加母音。",
+    examples:[
+      {word:"국", rom:"guk", meaning:"湯"},
+      {word:"책", rom:"chaek", meaning:"書"}
+    ]},
+  { rep:"ㄴ", roman:"-n", ipa:"[n]",
+    letters:["ㄴ"],
+    approx:"像中文「安、門」結尾的<b>ㄣ</b>：舌尖頂住上齒齦，聲音從鼻子出來。",
+    examples:[
+      {word:"산", rom:"san", meaning:"山"},
+      {word:"문", rom:"mun", meaning:"門"}
+    ]},
+  { rep:"ㄷ", roman:"-t", ipa:"[t̚]",
+    letters:["ㄷ","ㅅ","ㅆ","ㅈ","ㅊ","ㅌ","ㅎ"],
+    approx:"這一組字母最多，但全都唸成同一個音：像英文 <b>cat</b> 結尾的 t，舌尖頂住上齒齦就停，<b>不要送氣</b>。例如 <span class='kr'>옷</span> 唸成 [옫]、<span class='kr'>꽃</span> 唸成 [꼳]。",
+    examples:[
+      {word:"옷", rom:"ot", meaning:"衣服", pron:"옫"},
+      {word:"꽃", rom:"kkot", meaning:"花", pron:"꼳"}
+    ]},
+  { rep:"ㄹ", roman:"-l", ipa:"[l]",
+    letters:["ㄹ"],
+    approx:"<b>舌尖頂住上顎（上齒齦）</b>不放開，像英文 <b>bell</b> 結尾的 l。注意：尾音的 ㄹ 不是捲舌的「ㄦ」，舌尖要確實碰到上面。",
+    examples:[
+      {word:"길", rom:"gil", meaning:"路"},
+      {word:"발", rom:"bal", meaning:"腳"}
+    ]},
+  { rep:"ㅁ", roman:"-m", ipa:"[m]",
+    letters:["ㅁ"],
+    approx:"雙唇閉緊，像英文 <b>room</b> 結尾的 m，聲音從鼻子哼出來。中文沒有這個收尾，記得嘴巴要<b>完全閉上</b>。",
+    examples:[
+      {word:"김", rom:"gim", meaning:"海苔"},
+      {word:"밤", rom:"bam", meaning:"夜晚"}
+    ]},
+  { rep:"ㅂ", roman:"-p", ipa:"[p̚]",
+    letters:["ㅂ","ㅍ"],
+    approx:"像英文 <b>cup</b> 結尾的 p：雙唇閉緊就停住，<b>不要把氣噴出來</b>，也不要多加母音。和 ㅁ 的差別是：ㅂ 沒有鼻音。",
+    examples:[
+      {word:"밥", rom:"bap", meaning:"飯"},
+      {word:"집", rom:"jip", meaning:"家、房子"}
+    ]},
+  { rep:"ㅇ", roman:"-ng", ipa:"[ŋ]",
+    letters:["ㅇ"],
+    approx:"像中文注音的「<b>ㄥ</b>」、英文 <b>sing</b> 結尾的 ng：舌根抬起，鼻音收尾。注意 ㅇ 放在開頭時不發音，放在尾音才有這個聲音。",
+    examples:[
+      {word:"강", rom:"gang", meaning:"江、河"},
+      {word:"방", rom:"bang", meaning:"房間"}
+    ]}
+];
+
+/* 測驗題庫：rep 是代表音在 GROUPS 的索引 */
+var POOL = [
+  {word:"국", meaning:"湯", rep:0},{word:"책", meaning:"書", rep:0},
+  {word:"밖", meaning:"外面", rep:0},{word:"부엌", meaning:"廚房", rep:0},
+  {word:"산", meaning:"山", rep:1},{word:"문", meaning:"門", rep:1},
+  {word:"손", meaning:"手", rep:1},{word:"돈", meaning:"錢", rep:1},
+  {word:"옷", meaning:"衣服", rep:2},{word:"꽃", meaning:"花", rep:2},
+  {word:"낮", meaning:"白天", rep:2},{word:"맛", meaning:"味道", rep:2},
+  {word:"길", meaning:"路", rep:3},{word:"발", meaning:"腳", rep:3},
+  {word:"물", meaning:"水", rep:3},{word:"달", meaning:"月亮", rep:3},
+  {word:"김", meaning:"海苔", rep:4},{word:"밤", meaning:"夜晚", rep:4},
+  {word:"몸", meaning:"身體", rep:4},{word:"힘", meaning:"力氣", rep:4},
+  {word:"밥", meaning:"飯", rep:5},{word:"집", meaning:"家、房子", rep:5},
+  {word:"앞", meaning:"前面", rep:5},{word:"숲", meaning:"森林", rep:5},
+  {word:"강", meaning:"江、河", rep:6},{word:"방", meaning:"房間", rep:6},
+  {word:"공", meaning:"球", rep:6},{word:"빵", meaning:"麵包", rep:6}
+];
+
+/* ---------- 發音（speechSynthesis, ko-KR） ---------- */
+var koVoice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  var vs = speechSynthesis.getVoices();
+  for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.toLowerCase().indexOf("ko")===0){ koVoice = vs[i]; return; } }
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, btn){
+  if(!("speechSynthesis" in window)){ if(btn) btn.textContent = "此瀏覽器不支援發音"; return; }
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = 0.82;
+  if(koVoice) u.voice = koVoice;
+  if(btn){
+    btn.classList.add("playing");
+    u.onend = u.onerror = function(){ btn.classList.remove("playing"); };
+  }
+  speechSynthesis.speak(u);
+}
+function speakQueue(words, btn){
+  if(!("speechSynthesis" in window)){ if(btn) btn.textContent = "此瀏覽器不支援發音"; return; }
+  speechSynthesis.cancel();
+  words.forEach(function(w, idx){
+    var u = new SpeechSynthesisUtterance(w);
+    u.lang = "ko-KR"; u.rate = 0.8;
+    if(koVoice) u.voice = koVoice;
+    if(btn && idx === words.length-1){ u.onend = u.onerror = function(){ btn.textContent = "▶ 依序聽 14 個例字"; }; }
+    speechSynthesis.speak(u);
+  });
+  if(btn) btn.textContent = "🔊 播放中…（再按一次重新開始）";
+}
+
+/* ---------- 一、代表音卡片 ---------- */
+var cardsEl = document.getElementById("cards");
+GROUPS.forEach(function(g){
+  var card = document.createElement("article");
+  card.className = "card";
+  var letters = g.letters.map(function(l){ return "<span class='letter-chip kr'>"+l+"</span>"; }).join("");
+  var exs = g.examples.map(function(e){
+    var pron = e.pron ? "，唸作 ["+e.pron+"]" : "";
+    return "<div class='ex'><span class='word kr'>"+e.word+"</span>"+
+      "<span class='meta'><b>"+e.rom+"</b>"+pron+"<br>"+e.meaning+"</span>"+
+      "<button type='button' class='speak-btn' data-word='"+e.word+"' aria-label='聽 "+e.word+" 的發音'>🔊 聽發音</button></div>";
+  }).join("");
+  card.innerHTML =
+    "<div class='card-top'><span class='big kr'>"+g.rep+"</span>"+
+    "<span class='roman'>"+g.roman+"<small>代表音 "+g.ipa+"</small></span></div>"+
+    "<div class='letters'><span class='lab'>歸到這組的尾音：</span>"+letters+"</div>"+
+    "<p class='approx'>"+g.approx+"</p>"+
+    "<div class='examples'>"+exs+"</div>";
+  cardsEl.appendChild(card);
+});
+cardsEl.addEventListener("click", function(ev){
+  var btn = ev.target.closest(".speak-btn");
+  if(btn) speak(btn.getAttribute("data-word"), btn);
+});
+document.getElementById("playAll").addEventListener("click", function(){
+  var words = [];
+  GROUPS.forEach(function(g){ g.examples.forEach(function(e){ words.push(e.word); }); });
+  speakQueue(words, this);
+});
+
+/* ---------- 二、拼讀練習 ---------- */
+var INITIALS = [
+  {j:"ㄱ",r:"g"},{j:"ㄲ",r:"kk"},{j:"ㄴ",r:"n"},{j:"ㄷ",r:"d"},{j:"ㄸ",r:"tt"},
+  {j:"ㄹ",r:"r"},{j:"ㅁ",r:"m"},{j:"ㅂ",r:"b"},{j:"ㅃ",r:"pp"},{j:"ㅅ",r:"s"},
+  {j:"ㅆ",r:"ss"},{j:"ㅇ",r:""},{j:"ㅈ",r:"j"},{j:"ㅉ",r:"jj"},{j:"ㅊ",r:"ch"},
+  {j:"ㅋ",r:"k"},{j:"ㅌ",r:"t"},{j:"ㅍ",r:"p"},{j:"ㅎ",r:"h"}
+];
+var VOWELS = [
+  {j:"ㅏ",i:0,r:"a"},{j:"ㅐ",i:1,r:"ae"},{j:"ㅑ",i:2,r:"ya"},{j:"ㅓ",i:4,r:"eo"},
+  {j:"ㅔ",i:5,r:"e"},{j:"ㅕ",i:6,r:"yeo"},{j:"ㅗ",i:8,r:"o"},{j:"ㅛ",i:12,r:"yo"},
+  {j:"ㅜ",i:13,r:"u"},{j:"ㅠ",i:17,r:"yu"},{j:"ㅡ",i:18,r:"eu"},{j:"ㅣ",i:20,r:"i"}
+];
+/* 尾音字母 -> Unicode 終聲索引、所屬代表音組 */
+var FINAL_INFO = {
+  "ㄱ":{idx:1,rep:0},"ㅋ":{idx:24,rep:0},"ㄲ":{idx:2,rep:0},
+  "ㄴ":{idx:4,rep:1},
+  "ㄷ":{idx:7,rep:2},"ㅅ":{idx:19,rep:2},"ㅆ":{idx:20,rep:2},"ㅈ":{idx:22,rep:2},
+  "ㅊ":{idx:23,rep:2},"ㅌ":{idx:25,rep:2},"ㅎ":{idx:27,rep:2},
+  "ㄹ":{idx:8,rep:3},
+  "ㅁ":{idx:16,rep:4},
+  "ㅂ":{idx:17,rep:5},"ㅍ":{idx:26,rep:5},
+  "ㅇ":{idx:21,rep:6}
+};
+var FINAL_ORDER = ["ㄱ","ㅋ","ㄲ","ㄴ","ㄷ","ㅅ","ㅆ","ㅈ","ㅊ","ㅌ","ㅎ","ㄹ","ㅁ","ㅂ","ㅍ","ㅇ"];
+var FINAL_BY_IDX = {};
+Object.keys(FINAL_INFO).forEach(function(k){ FINAL_BY_IDX[FINAL_INFO[k].idx] = k; });
+
+var state = { initial:18, vowel:0, final:"ㄴ" }; /* 한 */
+function compose(){
+  var finIdx = state.final ? FINAL_INFO[state.final].idx : 0;
+  var code = 0xAC00 + (state.initial*21 + VOWELS[state.vowel].i)*28 + finIdx;
+  return String.fromCharCode(code);
+}
+function makeChips(elId, items, getLabel, getSmall, isSel, onPick){
+  var el = document.getElementById(elId);
+  el.innerHTML = "";
+  items.forEach(function(item, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip kr" + (isSel(item,i) ? " sel" : "") + (item === "" ? " none" : "");
+    b.innerHTML = getLabel(item,i) + (getSmall(item,i) ? "<small>"+getSmall(item,i)+"</small>" : "");
+    b.setAttribute("aria-pressed", isSel(item,i) ? "true" : "false");
+    b.addEventListener("click", function(){ onPick(item,i); renderBuilder(); });
+    el.appendChild(b);
+  });
+}
+function renderBuilder(){
+  makeChips("initialChips", INITIALS,
+    function(it){ return it.j; },
+    function(it){ return it.r || "不發音"; },
+    function(it,i){ return i === state.initial; },
+    function(it,i){ state.initial = i; });
+  makeChips("vowelChips", VOWELS,
+    function(it){ return it.j; },
+    function(it){ return it.r; },
+    function(it,i){ return i === state.vowel; },
+    function(it,i){ state.vowel = i; });
+  makeChips("finalChips", [""].concat(FINAL_ORDER),
+    function(it){ return it === "" ? "無尾音" : it; },
+    function(it){ return it === "" ? "" : "→ "+GROUPS[FINAL_INFO[it].rep].rep+" "+GROUPS[FINAL_INFO[it].rep].roman; },
+    function(it){ return it === state.final; },
+    function(it){ state.final = it; });
+
+  var syll = compose();
+  document.getElementById("resultSyll").textContent = syll;
+  document.getElementById("resultFormula").textContent =
+    INITIALS[state.initial].j + " + " + VOWELS[state.vowel].j + (state.final ? " + " + state.final : "（無尾音）");
+  var rom = INITIALS[state.initial].r + VOWELS[state.vowel].r +
+    (state.final ? GROUPS[FINAL_INFO[state.final].rep].roman.replace("-","") : "");
+  document.getElementById("resultRom").textContent = rom;
+  var badge = document.getElementById("resultBadge");
+  if(state.final){
+    var g = GROUPS[FINAL_INFO[state.final].rep];
+    badge.textContent = "尾音 " + state.final + " → 發 " + g.rep + " " + g.ipa;
+    badge.style.visibility = "visible";
+  } else {
+    badge.textContent = "沒有尾音";
+    badge.style.visibility = "visible";
+  }
+}
+document.getElementById("speakResult").addEventListener("click", function(){ speak(compose(), this); });
+document.getElementById("randomBtn").addEventListener("click", function(){
+  state.initial = Math.floor(Math.random()*INITIALS.length);
+  state.vowel = Math.floor(Math.random()*VOWELS.length);
+  state.final = FINAL_ORDER[Math.floor(Math.random()*FINAL_ORDER.length)];
+  renderBuilder();
+  speak(compose(), document.getElementById("speakResult"));
+});
+var PRESETS = ["한","국","책","옷","꽃","강","밥","길","밤","방"];
+var presetRow = document.getElementById("presetRow");
+PRESETS.forEach(function(w){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "ex-btn kr"; b.textContent = w;
+  b.addEventListener("click", function(){
+    var s = w.charCodeAt(0) - 0xAC00;
+    state.initial = Math.floor(s/588);
+    var vIdx = Math.floor((s%588)/28);
+    for(var i=0;i<VOWELS.length;i++){ if(VOWELS[i].i === vIdx){ state.vowel = i; break; } }
+    state.final = FINAL_BY_IDX[s%28] || "";
+    renderBuilder();
+    speak(w, document.getElementById("speakResult"));
+  });
+  presetRow.appendChild(b);
+});
+renderBuilder();
+
+/* ---------- 三、測驗 ---------- */
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+var quizBox = document.getElementById("quizBox");
+var quiz = null;
+function quizStartScreen(){
+  quizBox.innerHTML =
+    "<div class='quiz-start'><p style='margin:0 0 16px;color:var(--muted)'>準備好了嗎？共 10 題，題目每次隨機抽。</p>"+
+    "<button type='button' class='big-btn' id='quizStart'>開始測驗</button></div>";
+  document.getElementById("quizStart").addEventListener("click", startQuiz);
+}
+function startQuiz(){
+  var picked = shuffle(POOL).slice(0,10);
+  var types = shuffle(["see","see","see","see","see","hear","hear","hear","hear","hear"]);
+  quiz = { qs: picked.map(function(p,i){ return {item:p, type:types[i], picked:null}; }), cur:0, score:0 };
+  renderQuestion();
+}
+function renderQuestion(){
+  var q = quiz.qs[quiz.cur];
+  var g = GROUPS[q.item.rep];
+  var optsHtml = "", prompt = "", center = "";
+  if(q.type === "see"){
+    prompt = "這個字的尾音，實際發哪一個代表音？";
+    center = "<div class='q-word kr'>"+q.item.word+"</div>";
+    var others = shuffle(GROUPS.map(function(_,i){return i;}).filter(function(i){return i!==q.item.rep;})).slice(0,3);
+    q.options = shuffle([q.item.rep].concat(others)).map(function(i){
+      return { label:GROUPS[i].rep, small:GROUPS[i].roman, correct:i===q.item.rep };
+    });
+  } else {
+    prompt = "聽發音，選出正確的字（可以重播）：";
+    center = "<div class='q-listen'><button type='button' class='speak-btn' id='qPlay'>🔊 播放發音</button></div>";
+    var distract = shuffle(POOL.filter(function(p){ return p.word !== q.item.word; })).slice(0,3);
+    q.options = shuffle([q.item].concat(distract)).map(function(p){
+      return { label:p.word, small:p.meaning, correct:p.word===q.item.word };
+    });
+  }
+  optsHtml = q.options.map(function(o,i){
+    return "<button type='button' class='opt kr' data-i='"+i+"'>"+o.label+"<small>"+o.small+"</small></button>";
+  }).join("");
+  quizBox.innerHTML =
+    "<div class='q-meta'><span>第 "+(quiz.cur+1)+" / 10 題</span><span>目前答對 "+quiz.score+" 題</span></div>"+
+    "<div class='q-bar'><i style='width:"+((quiz.cur)/10*100)+"%'></i></div>"+
+    "<p class='q-prompt'>"+prompt+"</p>"+center+
+    "<div class='opts'>"+optsHtml+"</div>"+
+    "<div class='q-feedback' id='qFeedback' aria-live='polite'></div>"+
+    "<div class='q-next' id='qNext'></div>";
+  if(q.type === "hear"){
+    var playBtn = document.getElementById("qPlay");
+    playBtn.addEventListener("click", function(){ speak(q.item.word, playBtn); });
+    speak(q.item.word, playBtn);
+  }
+  quizBox.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click", function(){ answerQuestion(parseInt(btn.getAttribute("data-i"),10)); });
+  });
+}
+function answerQuestion(i){
+  var q = quiz.qs[quiz.cur];
+  if(q.picked !== null) return;
+  q.picked = i;
+  var right = q.options[i].correct;
+  if(right) quiz.score++;
+  quizBox.querySelectorAll(".opt").forEach(function(btn, idx){
+    btn.disabled = true;
+    if(q.options[idx].correct) btn.classList.add("correct");
+    else if(idx === i) btn.classList.add("wrong");
+  });
+  var g = GROUPS[q.item.rep];
+  var explain = "<span class='kr'><b>"+q.item.word+"</b></span>（"+q.item.meaning+"）的尾音發代表音 "+
+    "<span class='kr'><b>"+g.rep+"</b></span> "+g.roman+"。";
+  document.getElementById("qFeedback").innerHTML =
+    (right ? "<span class='ok'>答對了！</span> " : "<span class='no'>差一點。</span> ") + explain;
+  var nextWrap = document.getElementById("qNext");
+  var isLast = quiz.cur === 9;
+  nextWrap.innerHTML = "<button type='button' class='big-btn' id='qNextBtn'>"+(isLast ? "看結果" : "下一題")+"</button>";
+  document.getElementById("qNextBtn").addEventListener("click", function(){
+    if(isLast) renderResult();
+    else { quiz.cur++; renderQuestion(); }
+  });
+  speak(q.item.word, null);
+}
+function renderResult(){
+  var msg = quiz.score >= 9 ? "太厲害了，7 種代表音已經很熟了！" :
+            quiz.score >= 7 ? "很不錯，再複習一下錯的題目就更穩了。" :
+            quiz.score >= 5 ? "有抓到感覺了，回到上面卡片再唸一輪例字吧。" :
+                              "沒關係，尾音本來就容易混。先把 7 組卡片慢慢唸過一次再挑戰。";
+  var review = quiz.qs.map(function(q){
+    var g = GROUPS[q.item.rep];
+    var right = q.options[q.picked].correct;
+    var your = q.type === "see" ? "你選了 "+q.options[q.picked].label : "你選了 "+q.options[q.picked].label;
+    return "<div class='review-item'><span class='mark "+(right?"ok":"no")+"'>"+(right?"✓":"✗")+"</span>"+
+      "<span><span class='kr'>"+q.item.word+"</span>（"+q.item.meaning+"）尾音發代表音 <span class='kr'><b>"+g.rep+"</b></span> "+g.roman+
+      (right ? "" : "<br><span class='ans'>"+your+"</span>")+"</span></div>";
+  }).join("");
+  quizBox.innerHTML =
+    "<div class='score'><div class='num'>"+quiz.score+" / 10</div><p>"+msg+"</p>"+
+    "<div class='review'>"+review+"</div>"+
+    "<button type='button' class='big-btn' id='quizAgain'>再測一次</button></div>";
+  document.getElementById("quizAgain").addEventListener("click", startQuiz);
+}
+quizStartScreen();
+
+/* ---------- 四、小功課 ---------- */
+var hwList = document.getElementById("hwList");
+GROUPS.forEach(function(g){
+  var li = document.createElement("li");
+  var slots = "";
+  for(var i=0;i<5;i++) slots += "<span class='slot' aria-hidden='true'></span>";
+  li.innerHTML = "<span class='rep kr'>"+g.rep+"</span>"+
+    "<span class='suggest'>建議例字 <b class='kr'>"+g.examples[0].word+"</b>（"+g.examples[0].meaning+"）或自己找一個，寫 5 遍</span>"+
+    "<span class='slots'>"+slots+"</span>";
+  hwList.appendChild(li);
+});
+</script>
+</body>
+</html>
